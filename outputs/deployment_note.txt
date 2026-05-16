@@ -1,0 +1,2 @@
+Gradio: uncomment demo.launch() in the notebook or run `python -c` wrapper.
+Weights: outputs/scratch_cnn_best.pt (scratch) and outputs/mobilenet_v2_tl_best.pt (TL).
