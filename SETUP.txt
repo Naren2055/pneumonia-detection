@@ -1,0 +1,18 @@
+Project root: folder containing stage_2_train_images.zip, stage_2_train_labels.csv, stage_2_detailed_class_info.csv.
+
+Patient-level labels (avoids leakage):
+  - Read stage_2_train_labels.csv; group by patientId; label = max(Target) per patient.
+  - Binary task: 0 = no pneumonia (consolidation opacity not flagged), 1 = pneumonia / lung opacity present.
+
+Splits:
+  - Stratified 70% train / 15% validation / 15% test on patientId (same patient never in two splits).
+
+Images:
+  - One DICOM per patient: stage_2_train_images/<patientId>.dcm inside the train zip.
+  - DEMO_MODE in notebooks extracts a stratified subset into data/demo_train/stage_2_train_images/ for faster runs.
+  - Set DEMO_MODE = False and extract the full zip to data/train_images/stage_2_train_images/ for full training.
+
+Dependencies: pip install -r requirements.txt
+Note: TensorFlow is not used (no wheels for Python 3.14); notebooks use PyTorch. For Keras, use Python 3.10–3.12 and install tensorflow separately.
+
+Interim report DOCX (reports/A. Narendrababu_S_PneumoniaDetection_InterimReport.docx) is generated for Google Docs: static numbered Table of Contents and plain-text footer (no Word TOC/PAGE fields). In Google Docs use Insert > Page numbers for pagination.
